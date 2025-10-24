@@ -1,0 +1,719 @@
+.logo-section {
+  position: relative;
+  /* top: 0px; */
+  width: 100%;
+  height: 70vh;
+  background: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  z-index: 989;
+  transition: all 0.6s ease;
+}
+.logo-section.shrink {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 999;
+  height: 35vh;
+  background: white;
+  transition: all 0.6s ease;
+}
+.logo-section.sh {
+  position: fixed;
+  margin-bottom: 200px;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  height: 64%;
+  background: white;
+  transition: all 0.6s ease;
+}
+
+/* 🌀 Animation Container */
+.animation-container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.6s ease;
+  overflow: hidden;
+}
+
+/* 🪙 Chain */
+.chain-wrapper {
+  position: relative;
+  width: 350px;
+  height: 400px;
+  /* display: flex; */
+  display: inline-block;
+  align-items: center;
+  justify-content: center;
+  cursor: grab;
+  transition: width 0.6s ease, height 0.6s ease;
+}
+.chain-image {
+  width: 100%;
+  height: auto;
+  width: 100%;
+  display: block;
+}
+
+.chain-charm {
+  transform-origin: top center;
+  filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.2));
+  transition: transform 0.1s;
+  width: 70px;
+  height: 60px;
+  animation: swing 2.5s ease-in-out;
+  background: transparent !important;
+  mix-blend-mode: normal;
+}
+/* @keyframes swing {
+  10%{ transform: rotate(10deg); } 
+  50% { transform: rotate(-3deg); }
+  30% { transform: rotate(-1deg); }
+} */
+.logo-section.shrink .chain-wrapper {
+  margin-bottom: 10px;
+  width: 15%;
+  height: 70%;
+  z-index: 999;
+  /* position:sticky; */
+}
+
+.selected-charm {
+  z-index: 5;
+  pointer-events: none;
+}
+/* 🖼 Chain Image */
+.chain-image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 0 25px rgba(212, 175, 55, 0.6));
+  pointer-events: none;
+}
+
+/* 🪞 Logo */
+.logo-fixed {
+  position: absolute;
+  width: 130px;
+  transition: width 0.6s ease, transform 0.6s ease;
+}
+
+.logo-section.shrink .logo-fixed {
+  width: 90px;
+  z-index: 999;
+  transform: translateY(-15%);
+}
+
+/* ✨ Stars (Sparkle Container) */
+.stars {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  transition: opacity 1s ease-in-out;
+  z-index: 5;
+}
+
+.fade-out {
+  opacity: 0;
+}
+.charm-bar {
+  position: relative;
+  width: 100%;
+  background: linear-gradient(to bottom, #fff 0%, #fdf3f8 100%);
+  border-top: 3px solid #f8cbe2;
+  height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  z-index: 10;
+}
+
+.charm-bar.fr {
+  position: fixed;
+  width: 100%;
+  top: 64%;
+  /* background: linear-gradient(to bottom, #fff 0%, #fdf3f8 100%); */
+  border-top: 3px solid #f8cbe2;
+  height: 10%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.7s ease;
+  z-index: 100;
+}
+.logo-charm-section {
+  background-color: white;
+  color: white;
+  /* display: flex;
+  align-items: center; */
+  width: 100%;
+  height: fit-content;
+}
+/* Content wrapper */
+.charm-content {
+  width: 90%;
+  max-width: 1200px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+/* Pink Button */
+.charm-btn {
+  background: #f9bcd2;
+  color: white;
+  font-weight: 600;
+  border: none;
+  padding: 12px 25px;
+  border-radius: 8px;
+  font-size: 15px;
+  cursor: pointer;
+  letter-spacing: 0.5px;
+  box-shadow: 0 2px 6px rgba(249, 188, 210, 0.6);
+  transition: all 0.3s ease;
+}
+
+.charm-btn:hover {
+  background: #f7a8c8;
+  transform: translateY(-2px);
+}
+
+/* Right side Recent Picks */
+.recent-picks {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Title */
+.recent-title {
+  color: #f49ac1;
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: uppercase;
+  margin-right: 8px;
+}
+
+/* Charm List */
+.charm-list {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.charm-list::-webkit-scrollbar {
+  display: none;
+}
+
+.charm-list img {
+  width: 45px;
+  height: 45px;
+  object-fit: contain;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+.charm-list img:hover {
+  transform: scale(1.15);
+}
+/* ✨ Individual Sparkle */
+.sparkle {
+  position: absolute;
+  background: #ffb9e8;
+  clip-path: polygon(50% 0%, 60% 35%, 100% 50%, 60% 65%, 50% 100%, 40% 65%, 0% 50%, 40% 35%);
+  filter: drop-shadow(0 0 10px #fdaad3);
+  opacity: 0;
+  transform: scale(0);
+  animation: sparkleAppear 0.6s ease-out forwards, sparklePulse 2s ease-in-out infinite alternate;
+}
+.ludo-btn {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  position: fixed;
+  bottom: 0px;
+}
+@keyframes sparkleAppear {
+  from {
+    opacity: 0;
+    transform: scale(0.2);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes sparklePulse {
+  0% {
+    transform: scale(1) rotate(0deg);
+    opacity: 0.8;
+  }
+  100% {
+    transform: scale(1.5) rotate(20deg);
+    opacity: 1;
+  }
+}
+
+/* 🌸 Charm Bar (below Logo Section) */
+/* .charm-bar {
+  position: relative;
+  background: white;
+  border-top: 2px solid #fdaad3;
+  height: 60px;
+  margin-bottom: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.4s ease;
+  z-index: 998;
+} */
+
+/* When Logo Section is sticky → Charm Bar fixed below */
+/* .charm-bar.fixed {
+  position: fixed;
+  top: 35vh;
+  z-index: 998;
+  left: 0;
+  width: 100%;
+  background: white;
+  border-top: 2px solid #fdaad3;
+  
+} */
+.charm-bar.fixed {
+  position: fixed;
+  top: 35vh; /* Align below the shrunken logo */
+  left: 0;
+  width: 100%;
+  z-index: 998;
+}
+/* Charm Button */
+.charm-btn {
+  background: linear-gradient(to bottom, #f8bcd0 0%, #f6aeca 100%);
+  color: #fff;
+  font-weight: 700;
+  text-transform: uppercase;
+  border: none;
+  padding: 12px 28px;
+  font-size: 14px;
+  border-radius: 10px;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.6), 0 2px 6px rgba(240, 160, 190, 0.4);
+  border: 1px solid #f3a5c3;
+  transition: all 0.25s ease-in-out;
+}
+
+.charm-btn:hover {
+  background: linear-gradient(to bottom, #f7a5c3 0%, #f48fb4 100%);
+  transform: translateY(-1px);
+  box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.7), 0 3px 8px rgba(240, 150, 180, 0.5);
+}
+.product-image{
+  border-radius: 0px;
+}
+.product-item{
+  box-shadow: none;
+}
+.charm-container {
+  position: absolute;
+  /* margin-top: -20px; */
+  top: 30px;
+  left: 40%;
+  top: 50%;
+  right: 50%;
+  bottom: 50%;
+  gap: 20px;
+  transform: translate(-50%, -10%);
+}
+/* .charm-container.sh{
+ top: 20px;
+
+ position: absolute;
+  left: 40%;
+  top: 50%;
+  right: 50%;
+  bottom: 50%;
+  margin-bottom: 5px;
+  margin-left: 5px;
+  gap: 20px;
+  transform: translate(-50%, -10%);
+
+} */
+
+/* Updated product grid to be responsive - 3 columns on mobile, 4 on tablet, 6 on desktop */
+.product-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  justify-content: center;
+  margin-top: calc(20vh + 0px + 20px);
+  padding: 0 10px;
+}
+
+.product-grid.fixed-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  justify-content: center;
+  margin-top: calc(70vh + 60px + 10px);
+  padding: 0 10px;
+}
+
+/* Removed box-shadow and border-radius for cleaner look */
+.product-item {
+  flex: 0 0 calc(33.33% - 5px);
+  box-sizing: border-box;
+  cursor: pointer;
+  padding: 5px;
+  text-align: center;
+}
+
+.product-image {
+  width: 100%;
+  max-width: 150px;
+  height: auto;
+  aspect-ratio: 3 / 4;
+  object-fit: contain;
+  border: 3px solid #f899af;
+  transition: transform 0.3s ease;
+}
+.logo-section.shrink .logo-fixed {
+    width: 50px;
+    z-index: 999;
+    transform: translateY(-15%);
+}
+.product-image:hover {
+  transform: scale(1.15);
+}
+.product-item:hover {
+    box-shadow:none;
+}
+/* Tablet: 4 columns */
+@media (min-width: 640px) {
+  .product-item {
+    flex: 0 0 calc(25% - 5px);
+  }
+
+  .product-image {
+    max-width: 150px;
+  }
+}
+
+/* Desktop: 6 columns with larger images */
+@media (min-width: 1024px) {
+  .product-item {
+    flex: 0 0 calc(16.66% - 5px);
+  }
+
+  .product-image {
+    max-width: 120px;
+  }
+}
+@media (max-width:980px) {
+   .product-image {
+    max-width: 120px;
+  }
+    .charm-btn{
+      font-size: 8px;
+    }
+    .logo-section.shrink .chain-wrapper {
+    width: 20%;
+}
+.logo-section.shrink .logo-fixed {
+    width: 40px;
+}
+.charm-container {
+      left: 33%;
+        top: 50%;
+                right: 50%;
+        bottom: 50%;
+    }
+             .logo-section.shrink .chain-wrapper {
+           width: 16%;
+            height: 70%;
+        }
+}
+@media (max-width:850px) {
+      .charm-container {
+      left: 39%;
+        top: 50%;
+                right: 50%;
+        bottom: 50%;
+    }
+             .logo-section.shrink .chain-wrapper {
+           width: 16%;
+            height: 70%;
+        }
+        .product-grid {
+    margin-top: calc(10vh + 0px + 20px);
+    padding: 0 10px;
+}
+}
+@media (max-width:800px) {
+      .charm-container {
+      left: 40%;
+        top: 50%;
+                right: 50%;
+        bottom: 50%;
+    }
+             .logo-section.shrink .chain-wrapper {
+            width: 17%;
+            height: 70%;
+        }
+}
+@media (max-width:750px) {
+      .charm-container {
+      left: 33%;
+        top: 50%;
+                right: 50%;
+        bottom: 50%;
+    }
+             .logo-section.shrink .chain-wrapper {
+            width: 18%;
+            height: 70%;
+        }
+}
+@media (max-width:700px) {
+      .charm-container {
+      left: 31%;
+        top: 50%;
+                right: 50%;
+        bottom: 50%;
+    }
+             .logo-section.shrink .chain-wrapper {
+            width: 19%;
+            height: 70%;
+        }
+}
+@media (max-width:650px) {
+      .charm-container {
+      left: 31%;
+        top: 50%;
+                right: 50%;
+        bottom: 50%;
+    }
+             .logo-section.shrink .chain-wrapper {
+            width: 21%;
+            height: 70%;
+        }
+}
+@media (max-width:600px) {
+      .charm-container {
+      left: 36%;
+        top: 50%;
+                right: 50%;
+        bottom: 50%;
+    }
+             .logo-section.shrink .chain-wrapper {
+            width: 22%;
+            height: 70%;
+        }
+}
+@media (max-width:550px) {
+      .charm-container {
+      left: 35%;
+        top: 50%;
+                right: 50%;
+        bottom: 50%;
+    }
+             .logo-section.shrink .chain-wrapper {
+            width: 27%;
+            height: 70%;
+        }
+}
+@media (max-width:500px) {
+      .charm-container {
+        left: 32%;
+        top: 50%;
+                right: 50%;
+        bottom: 50%;
+    }
+             .logo-section.shrink .chain-wrapper {
+            width: 26%;
+            height: 70%;
+        }
+}
+/* Responsive logo section shrink */
+@media (max-width: 450px) {
+  .logo-section.shrink .chain-wrapper {
+    margin-bottom: 10px;
+   width: 29%;
+    height: 70%;
+    z-index: 999;
+    /* position: sticky; */
+  }
+  .logo-section .chain-wrapper {
+    width: 250px;
+  }
+  .charm-container {
+    /* top: 30px;
+    left: 39%;
+    top: 51%;
+    right: 58%;
+    bottom: 61%; */
+    position: absolute;
+    top: 30px;
+    left: 32%;
+    top: 50%;
+    right: 50%;
+    bottom: 50%;
+    gap: 20px;
+    transform: translate(-50%, -35%);
+  }
+  .charm-chain {
+    width: 40px;
+    height: 35px;
+  }
+  .logo-fixed {
+    width: 90px;
+  }
+  .logo-section.shrink .logo-fixed {
+  width: 40px;
+  z-index: 999;
+  transform: translateY(-15%);
+}
+  .charm-content {
+    width: 90%;
+    max-width: 900px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+  }
+  .charm-bar {
+    position: relative;
+    width: 100%;
+    background: linear-gradient(to bottom, #fff 0%, #fdf3f8 100%);
+    border-top: 3px solid #f8cbe2;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 999;
+    transition: all 0.4s ease;
+  }
+  .recent-picks {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 200px;
+    overflow-y: scroll;
+  }
+  .charm-btn {
+    font-size: 10px;
+  }
+  .product-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    justify-content: center;
+    margin-top: calc(5vh + 0px + 20px);
+    padding: 0 10px;
+}
+.logo-section {
+    position: relative;
+    /* top: 0px; */
+    width: 100%;
+    height: 60vh;
+    background: white;
+    display: flex
+}
+ .charm-container {
+        left: 35%;
+        top: 50%;
+                right: 50%;
+        bottom: 50%;
+    }
+             .logo-section.shrink .chain-wrapper {
+            width: 28%;
+            height: 70%;
+        }
+}
+/* @media (max-width:380px) {
+      .logo-section.shrink .chain-wrapper {
+        width: 30%;
+        height: 70%;
+    }
+      .charm-container {
+        left: 33%;
+        top: 50%;
+                right: 50%;
+        bottom: 50%;
+    }
+            .logo-section.shrink .chain-wrapper {
+            width: 42%;
+            height: 70%;
+        }
+} */
+@media (max-width:400px) {
+      .charm-container {
+        left: 35%;
+        top: 50%;
+                right: 50%;
+        bottom: 50%;
+    }
+             .logo-section.shrink .chain-wrapper {
+            width: 32%;
+            height: 70%;
+        }
+}
+
+@media (max-width:350px) {
+      .charm-container {
+      left: 32%;
+            top: 51%;
+            right: 51%;
+            bottom: 50%;
+        }
+
+                .logo-section.shrink .chain-wrapper {
+            width: 40%;
+            height: 70%;
+        }
+    
+}
+@media (max-width:310px) {
+      .charm-container {
+      left: 32%;
+            top: 51%;
+            right: 51%;
+            bottom: 50%;
+        }
+
+                .logo-section.shrink .chain-wrapper {
+            width: 43%;
+            height: 70%;
+        }
+    
+}
+@media (max-width:290px) {
+      .charm-container {
+      left: 32%;
+            top: 51%;
+            right: 51%;
+            bottom: 50%;
+        }
+
+                .logo-section.shrink .chain-wrapper {
+            width: 50%;
+            height: 70%;
+        }
+    
+}
+
+
